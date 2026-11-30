@@ -1,6 +1,6 @@
 {
   "name": "@grec0/mcp-jenkins",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "MCP server para integración con Jenkins CI/CD",
   "license": "MIT",
   "author": "@grec0",
