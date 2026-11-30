@@ -539,8 +539,35 @@ server.registerTool("jenkins_pipeline_monitor", { description: "Monitorear pipel
   return server;
 }
 
-for (const name of ["JENKINS_URL", "JENKINS_USERNAME", "JENKINS_PASSWORD"]) {
-  if (!process.env[name]) console.error(`Warning: ${name} environment variable not set`);
-}
+// Startup banner on stderr, as in 0.2.x (the parity check of the SDK 2.x migration found it had been dropped):
+// operators read it to see which Jenkins and which user a client started. The password is never printed.
+console.error("Creating Jenkins MCP Server...");
+console.error("Server info: jenkins-mcp-server");
+console.error("Version:", VERSION);
+if (!process.env.JENKINS_URL) console.error("Warning: JENKINS_URL environment variable not set");
+else console.error("JENKINS_URL:", process.env.JENKINS_URL);
+if (!process.env.JENKINS_USERNAME) console.error("Warning: JENKINS_USERNAME environment variable not set");
+else console.error("JENKINS_USERNAME:", process.env.JENKINS_USERNAME);
+if (!process.env.JENKINS_PASSWORD) console.error("Warning: JENKINS_PASSWORD environment variable not set");
+else console.error("JENKINS_PASSWORD:", "***");
 console.error("Starting Jenkins MCP Server in stdio mode...");
+console.error("Connecting server to transport...");
 serveStdio(() => buildServer());
+console.error("MCP Server connected and ready!");
+console.error("Available tools:", [
+  "jenkins_get_job_status",
+  "jenkins_start_job",
+  "jenkins_stop_job",
+  "jenkins_get_build_steps",
+  "jenkins_get_node_status",
+  "jenkins_get_pending_actions",
+  "jenkins_submit_input_action",
+  "jenkins_get_coverage_report",
+  "jenkins_get_coverage_lines",
+  "jenkins_get_coverage_paths",
+  "jenkins_get_git_branches",
+  "jenkins_job_manager",
+  "jenkins_build_manager",
+  "jenkins_wait_for_build",
+  "jenkins_pipeline_monitor"
+]);
